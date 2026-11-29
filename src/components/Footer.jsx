@@ -21,15 +21,15 @@ const Footer = () => {
           <div className='flex space-x-3'>
             <a href='https://github.com/HarisShahnawaz' target='_blank' rel='noreferrer'
               className='p-2 rounded-full border border-theme-border hover:border-theme-border-focus hover:bg-theme-bg transition duration-300'>
-              <FaGithub className='text-xl text-theme-text-sec hover:text-theme-accent transition duration-300'/>
+              <FaGithub className='text-xl text-theme-text-sec hover:text-theme-accent transition duration-300' />
             </a>
-            <a href='https://www.linkedin.com/in/haris-shahnawaz-670aa8291/' target='_blank' rel='noreferrer'
+            <a href='https://www.linkedin.com/in/harisshahnawaz/' target='_blank' rel='noreferrer'
               className='p-2 rounded-full border border-theme-border hover:border-theme-border-focus hover:bg-theme-bg transition duration-300'>
-              <FaLinkedin className='text-xl text-theme-text-sec hover:text-theme-accent transition duration-300'/>
+              <FaLinkedin className='text-xl text-theme-text-sec hover:text-theme-accent transition duration-300' />
             </a>
             <a href='https://www.instagram.com/shahnawaz.haris/' target='_blank' rel='noreferrer'
               className='p-2 rounded-full border border-theme-border hover:border-theme-border-focus hover:bg-theme-bg transition duration-300'>
-              <FaInstagram className='text-xl text-theme-text-sec hover:text-theme-accent transition duration-300'/>
+              <FaInstagram className='text-xl text-theme-text-sec hover:text-theme-accent transition duration-300' />
             </a>
           </div>
 
@@ -39,4 +39,4 @@ const Footer = () => {
   )
 }
 
-export default Footer
+export default Footer

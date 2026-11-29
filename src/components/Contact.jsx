@@ -33,7 +33,7 @@ const socials = [
   {
     icon: FaLinkedin,
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/haris-shahnawaz-670aa8291/',
+    href: 'https://www.linkedin.com/in/harisshahnawaz/',
     username: 'haris-shahnawaz'
   }
 ]
@@ -93,7 +93,7 @@ const Contact = () => {
               <div>
                 <button className='flex items-center gap-2 px-8 py-4 bg-theme-btn text-theme-btn-text cursor-pointer hover:bg-theme-btn-hover hover:scale-[1.03] transition-all duration-200 rounded-full font-semibold shadow-xs min-h-[44px]'>
                   Send Message
-                  <FaArrowRight className='text-sm'/>
+                  <FaArrowRight className='text-sm' />
                 </button>
               </div>
             </form>

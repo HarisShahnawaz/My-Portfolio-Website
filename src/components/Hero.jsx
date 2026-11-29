@@ -69,7 +69,7 @@ const Hero = () => {
                 <FaGithub className='text-2xl' />
               </a>
 
-              <a href='https://www.linkedin.com/in/haris-shahnawaz-670aa8291/'
+              <a href='https://www.linkedin.com/in/harisshahnawaz/'
                 target='_blank'
                 rel='noreferrer'
                 className='text-theme-text-muted hover:text-theme-accent transition duration-300'

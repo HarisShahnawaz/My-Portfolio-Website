@@ -21,6 +21,7 @@ const Navbar = () => {
       document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' })
     }, 250) // must be >= drawer exit animation duration (0.2s)
   }
+ // this is 
 
   return (
    <div className='fixed w-full py-4 z-50 bg-theme-bg/85 backdrop-blur-md border-b border-theme-border/50 shadow-sm'>

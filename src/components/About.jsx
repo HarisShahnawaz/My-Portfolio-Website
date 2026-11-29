@@ -146,7 +146,7 @@ const About = () => {
                   <FaGithub className='text-lg' />
                 </a>
                 <a
-                  href='https://www.linkedin.com/in/haris-shahnawaz-670aa8291/'
+                  href='https://www.linkedin.com/in/harisshahnawaz/'
                   target='_blank'
                   rel='noreferrer'
                   className='p-3 border border-theme-border rounded-full hover:border-theme-border-focus hover:bg-theme-bg-sec text-theme-text-sec hover:text-theme-accent transition-all duration-200 flex items-center justify-center shadow-xs w-11 h-11'
