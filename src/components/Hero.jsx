@@ -90,6 +90,10 @@ const Hero = () => {
                   className='w-full h-full object-cover object-top'
                   src={assets.profileImg}
                   alt='Haris Shahnawaz'
+                  width="320"
+                  height="320"
+                  fetchpriority="high"
+                  decoding="sync"
                 />
               </div>
 

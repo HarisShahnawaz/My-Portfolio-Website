@@ -68,7 +68,7 @@ const Work = () => {
                   className='group rounded overflow-hidden shadow-xs hover:shadow-md cursor-pointer border border-theme-border flex flex-col bg-theme-card transition-all duration-200 ease-out'
                 >
                   <div className='relative flex items-center justify-center overflow-hidden border-b border-theme-border/60 bg-theme-bg-sec'>
-                    <img className='w-full h-48 object-cover group-hover:scale-[1.04] transition-transform duration-300' src={project.image} alt={project.title} />
+                    <img className='w-full h-48 object-cover group-hover:scale-[1.04] transition-transform duration-300' src={project.image} alt={project.title} loading="lazy" width="400" height="192" decoding="async" />
                   </div>
                   <div className='p-6 flex flex-col items-center text-center flex-grow'>
                     <h3 className='text-xl font-bold mb-2 font-orbitron text-theme-text'>{project.title}</h3>
