@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { FaArrowRight } from 'react-icons/fa6'
+import { FaArrowRight, FaGithub } from 'react-icons/fa6'
 import { projectData } from '../assets/assets'
 import { motion, AnimatePresence } from 'framer-motion'
 
@@ -74,6 +74,27 @@ const Work = () => {
                     <h3 className='text-xl font-bold mb-2 font-orbitron text-theme-text'>{project.title}</h3>
                     <p className='text-theme-text-sec text-sm leading-relaxed flex-grow'>{project.description}</p>
 
+                    {(project.problem?.trim() || project.solution?.trim()) && (
+                      <div className='mt-3 w-full text-left text-xs space-y-1.5 p-3 rounded-lg bg-theme-bg-sec border border-theme-border/70'>
+                        {project.problem?.trim() && (
+                          <p className='text-theme-text-sec'>
+                            <strong className='text-theme-text'>Problem:</strong> {project.problem}
+                          </p>
+                        )}
+                        {project.solution?.trim() && (
+                          <p className='text-theme-text-sec'>
+                            <strong className='text-theme-text'>Solution:</strong> {project.solution}
+                          </p>
+                        )}
+                      </div>
+                    )}
+
+                    {project.demoLogin?.trim() && (
+                      <div className='mt-3 w-full text-left text-xs p-2.5 rounded-lg bg-theme-accent/5 border border-theme-accent/20 text-theme-text-sec'>
+                        <strong className='text-theme-accent'>Demo Login:</strong> {project.demoLogin}
+                      </div>
+                    )}
+
                     <div className='flex flex-wrap justify-center gap-2 mt-4 w-full'>
                       {project.tech.map((language, idx) => (
                         <span key={idx} className='px-3 py-1 bg-theme-accent/10 border border-theme-accent/15 text-theme-accent text-xs font-semibold rounded-full'>
@@ -82,14 +103,26 @@ const Work = () => {
                       ))}
                     </div>
 
-                    <a
-                      href={project.link}
-                      target='_blank'
-                      rel='noreferrer'
-                      className='flex items-center gap-2 mt-5 text-sm font-bold text-theme-accent hover:text-theme-accent-hover transition duration-300'
-                    >
-                      View Project <FaArrowRight className='text-xs' />
-                    </a>
+                    <div className='flex items-center justify-center gap-5 mt-5'>
+                      <a
+                        href={project.link}
+                        target='_blank'
+                        rel='noreferrer'
+                        className='flex items-center gap-2 text-sm font-bold text-theme-accent hover:text-theme-accent-hover transition duration-300'
+                      >
+                        View Project <FaArrowRight className='text-xs' />
+                      </a>
+                      {project.github?.trim() && (
+                        <a
+                          href={project.github}
+                          target='_blank'
+                          rel='noreferrer'
+                          className='flex items-center gap-1.5 text-sm font-bold text-theme-text-sec hover:text-theme-text transition duration-300'
+                        >
+                          <FaGithub className='text-sm' /> GitHub
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </motion.div>
               ))

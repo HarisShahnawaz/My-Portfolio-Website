@@ -56,6 +56,36 @@ const About = () => {
               </p>
             </motion.div>
 
+            {/* Experience Section */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.4, delay: 0.18 }}
+              className='space-y-4 pt-4'
+            >
+              <h4 className='text-xl font-bold text-theme-text font-orbitron uppercase border-b border-theme-border pb-2 tracking-wider'>
+                Experience
+              </h4>
+              <div className='relative border-l border-theme-border pl-6 ml-2 space-y-6'>
+                <div className='relative'>
+                  <span className='absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-theme-accent border-4 border-theme-bg flex items-center justify-center'></span>
+                  <h5 className='text-base font-bold text-theme-text flex items-center flex-wrap gap-2'>
+                    Software Engineering Intern
+                    <span className='text-[10px] font-bold px-2 py-0.5 bg-theme-accent/15 border border-theme-accent/20 text-theme-accent rounded-full'>
+                      Remote
+                    </span>
+                  </h5>
+                  <div className='text-sm font-semibold text-theme-text-sec mt-0.5'>
+                    Teyzix-Core | Jun 2026 — Jul 2026
+                  </div>
+                  <p className='text-xs text-theme-text-muted mt-1.5 leading-relaxed'>
+                    Worked on full-stack web applications including Smart Community, Vendor Management, and TeyzixMarket.
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
             {/* Education Section */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -93,17 +123,6 @@ const About = () => {
                   </h5>
                   <div className='text-sm font-semibold text-theme-text-sec mt-0.5'>
                     Aligarh College, Lahore | 2020 — 2021
-                  </div>
-                </div>
-
-                {/* Matriculation */}
-                <div className='relative'>
-                  <span className='absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-theme-border border-4 border-theme-bg flex items-center justify-center'></span>
-                  <h5 className='text-base font-bold text-theme-text'>
-                    Matriculation (SSC)
-                  </h5>
-                  <div className='text-sm font-semibold text-theme-text-sec mt-0.5'>
-                    Govt Higher Secondary School, Lahore | 2018 — 2019
                   </div>
                 </div>
               </div>
@@ -214,7 +233,7 @@ const About = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.4, delay: 0.1 }}
-              className='grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4'
+              className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4'
             >
               <div className='p-5 bg-theme-card border border-theme-border rounded-xl shadow-xs hover:border-theme-border-focus hover:shadow-xs transition-all duration-200'>
                 <div className='text-2xl font-bold text-theme-accent font-orbitron'>1+</div>
@@ -223,10 +242,6 @@ const About = () => {
               <div className='p-5 bg-theme-card border border-theme-border rounded-xl shadow-xs hover:border-theme-border-focus hover:shadow-xs transition-all duration-200'>
                 <div className='text-2xl font-bold text-theme-accent font-orbitron'>10+</div>
                 <div className='text-sm text-theme-text-sec mt-1 font-semibold'>Projects Completed</div>
-              </div>
-              <div className='p-5 bg-theme-card border border-theme-border rounded-xl shadow-xs hover:border-theme-border-focus hover:shadow-xs transition-all duration-200'>
-                <div className='text-2xl font-bold text-theme-accent font-orbitron'>15+</div>
-                <div className='text-sm text-theme-text-sec mt-1 font-semibold'>Tech Stack Tools</div>
               </div>
             </motion.div>
           </div>
