@@ -42,7 +42,7 @@ export const projectData = [
     title: 'CV-Pulse',
     description: 'An AI CV readiness scorer (1–100) tailored to target roles, with truthful cover letter drafting, a Pakistani software houses directory, and direct Gmail application sending.',
     image: CV_Pulse,
-    tech: [],
+    tech: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'JWT', 'Groq LLaMA'],
     link: 'https://cv-pulse-online.vercel.app/',
     github: '',
     demoLogin: '',
