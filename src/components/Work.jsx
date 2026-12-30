@@ -95,13 +95,15 @@ const Work = () => {
                       </div>
                     )}
 
-                    <div className='flex flex-wrap justify-center gap-2 mt-4 w-full'>
-                      {project.tech.map((language, idx) => (
-                        <span key={idx} className='px-3 py-1 bg-theme-accent/10 border border-theme-accent/15 text-theme-accent text-xs font-semibold rounded-full'>
-                          {language}
-                        </span>
-                      ))}
-                    </div>
+                    {project.tech?.length > 0 && (
+                      <div className='flex flex-wrap justify-center gap-2 mt-4 w-full'>
+                        {project.tech.map((language, idx) => (
+                          <span key={idx} className='px-3 py-1 bg-theme-accent/10 border border-theme-accent/15 text-theme-accent text-xs font-semibold rounded-full'>
+                            {language}
+                          </span>
+                        ))}
+                      </div>
+                    )}
 
                     <div className='flex items-center justify-center gap-5 mt-5'>
                       <a

@@ -6,8 +6,8 @@ import screnshotImg from './screenshot.webp'
 import hmastoreImg from './hmastore.webp'
 import teyzixImg from './home.webp'
 import communityImg from './community.webp'
-import studentImg from './student.webp'
 import vendorImg from './vendor.webp'
+import CV_Pulse from './CV-Pulse.webp'
 
 export const assets = {
   profileImg,
@@ -33,6 +33,17 @@ export const projectData = [
     image: teyzixImg,
     tech: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'JWT'],
     link: 'https://teyzix-marketplace-theta.vercel.app/',
+    github: '',
+    demoLogin: '',
+    problem: '',
+    solution: ''
+  },
+  {
+    title: 'CV-Pulse',
+    description: 'An AI CV readiness scorer (1–100) tailored to target roles, with truthful cover letter drafting, a Pakistani software houses directory, and direct Gmail application sending.',
+    image: CV_Pulse,
+    tech: [],
+    link: 'https://cv-pulse-online.vercel.app/',
     github: '',
     demoLogin: '',
     problem: '',
@@ -99,17 +110,6 @@ export const projectData = [
     image: travelImg,
     tech: ['React', 'Tailwindcss', 'Javascript', 'Vercel'],
     link: 'https://travel-website-byharry.harisshahnawaz97.workers.dev/',
-    github: '',
-    demoLogin: '',
-    problem: '',
-    solution: ''
-  },
-  {
-    title: 'Student Management',
-    description: 'A responsive student system for registration, attendance tracking, marks/results calculation, and visual dashboard analytics.',
-    image: studentImg,
-    tech: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'Chart.js'],
-    link: 'https://student-management-system-dusky-pi.vercel.app/',
     github: '',
     demoLogin: '',
     problem: '',
