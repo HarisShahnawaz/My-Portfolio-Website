@@ -11,6 +11,7 @@
     "compress:images": "node scripts/compress-images.mjs"
   },
   "dependencies": {
+    "@emailjs/browser": "^5.0.3",
     "@tailwindcss/vite": "^4.2.1",
     "framer-motion": "^12.36.0",
     "react": "^19.2.4",

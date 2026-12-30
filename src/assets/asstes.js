@@ -89,9 +89,9 @@ export const projectData = [
   },
   {
     title: 'HarixAi',
-    description: 'An advanced conversational Gemini AI clone featuring state-driven real-time AI response rendering, intelligent dynamic prompt suggestions, and a structured local chat history system for seamless contextual persistence.',
+    description: 'An advanced conversational AI assistant powered by Groq LLaMA featuring state-driven real-time AI response rendering, intelligent dynamic prompt suggestions, and a structured local chat history system for seamless contextual persistence.',
     image: harixaiImg,
-    tech: ['geminiapi', 'CSS', 'Javascript', 'React'],
+    tech: ['Groq LLaMA', 'CSS', 'Javascript', 'React'],
     link: 'https://gemini-clone-app-seven.vercel.app/'
   },
   {

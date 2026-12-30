@@ -46,14 +46,14 @@ const About = () => {
               className='space-y-4 text-theme-text-sec text-base sm:text-lg leading-relaxed'
             >
               <p>
-                I am a passionate software engineer based in Pakistan, specialized in designing robust backend APIs with <strong>Node.js & Express</strong> and engineering responsive, animated user interfaces with <strong>React & Tailwind CSS</strong>. I write my code in <strong>TypeScript</strong> for safer, more maintainable applications, with strong typing across components, APIs and data models.
+                I am a passionate software engineer based in Pakistan, specialized in designing robust backend APIs with <strong>Node.js & Express</strong> and engineering responsive, animated user interfaces with <strong>React & Tailwind CSS</strong>, using <strong>TypeScript</strong> in projects for safer, more maintainable applications.
               </p>
               <p>
                 My background in <strong>Information Technology</strong> has equipped me with a strong foundation in database architecture (MongoDB/Atlas), user authentication systems (JWT), real-time sockets (Socket.io), and cloud deployments.
               </p>
               <p className='text-theme-text font-semibold flex items-center gap-2'>
                 <span className='w-2 h-2 rounded-full bg-theme-accent animate-pulse'></span>
-                Currently focusing on: <span className='text-theme-accent'>Next.js (App Router, SSR), TypeScript in real-world projects, and Agentic AI integrations.</span>
+                Currently focusing on: <span className='text-theme-accent'>Next.js (App Router, SSR), TypeScript in projects, and Agentic AI integrations.</span>
               </p>
             </motion.div>
 
@@ -197,7 +197,7 @@ const About = () => {
   "focus": ["Next.js", "TypeScript", "Agentic AI"],
   "academic": {
     "degree": "BS IT",
-    "cgpa": "3.62 / 4.00"
+    "cgpa": "3.57 / 4.00"
   }
 }`}
                 </code>

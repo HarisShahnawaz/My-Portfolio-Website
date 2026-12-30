@@ -3,7 +3,7 @@
 A modern, responsive portfolio website built with React.js and Tailwind CSS, showcasing my projects, skills, and experience as a Frontend Web Developer.
 
 ## 🌐 Live Demo
-[View Live](https://my-portfolio-website-eight-ashy.vercel.app/)
+[View Live](https://harisshahnawaz.vercel.app/)
 
 ## 📸 Preview
 ![Portfolio Preview](./screenshot.png)
@@ -77,8 +77,8 @@ http://localhost:5173
 ```
 
 ## 📬 Contact
-- **Email:** harishahnawaz97@gmail.com
-- **LinkedIn:** [Haris Shahnawaz](https://www.linkedin.com/in/haris-shahnawaz-670aa8291/)
+- **Email:** harisshahnawaz97@gmail.com
+- **LinkedIn:** [Haris Shahnawaz](https://www.linkedin.com/in/harisshahnawaz/)
 - **GitHub:** [HarisShahnawaz](https://github.com/HarisShahnawaz)
 - **Instagram:** [shahnawaz.haris](https://www.instagram.com/shahnawaz.haris/)
 

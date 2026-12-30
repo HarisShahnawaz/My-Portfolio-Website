@@ -1,13 +1,14 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { FaArrowRight, FaGithub, FaLinkedin, FaEnvelope, FaLocationDot, FaRegClock } from 'react-icons/fa6'
 import { motion } from 'framer-motion'
+import emailjs from '@emailjs/browser'
 
 const contactInfo = [
   {
     icon: FaEnvelope,
     label: 'Email',
     value: 'harisshahnawaz97@gmail.com',
-    href: 'mailto:harisshahnawaz097@gmail.com'
+    href: 'mailto:harisshahnawaz97@gmail.com'
   },
   {
     icon: FaLocationDot,
@@ -38,7 +39,98 @@ const socials = [
   }
 ]
 
+const initialFormState = {
+  user_name: '',
+  user_email: '',
+  subject: '',
+  message: ''
+}
+
+const COOLDOWN_MS = 30000
+
 const Contact = () => {
+  const [formData, setFormData] = useState(initialFormState)
+  const [honeypot, setHoneypot] = useState('')
+  const [status, setStatus] = useState('idle') // 'idle' | 'loading' | 'success' | 'error'
+  const [feedback, setFeedback] = useState('')
+  const [lastSubmittedAt, setLastSubmittedAt] = useState(0)
+
+  const handleChange = (e) => {
+    const { name, value } = e.target
+    setFormData((prev) => ({ ...prev, [name]: value }))
+    if (status === 'error' || status === 'success') {
+      setStatus('idle')
+      setFeedback('')
+    }
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+
+    // Honeypot check: silently ignore automated bot submissions
+    if (honeypot.trim() !== '') {
+      setStatus('success')
+      setFeedback('Message sent successfully!')
+      setFormData(initialFormState)
+      return
+    }
+
+    const trimmedName = formData.user_name.trim()
+    const trimmedEmail = formData.user_email.trim()
+    const trimmedSubject = formData.subject.trim()
+    const trimmedMessage = formData.message.trim()
+
+    if (!trimmedName || !trimmedEmail || !trimmedSubject || !trimmedMessage) {
+      setStatus('error')
+      setFeedback('Please fill in all required fields.')
+      return
+    }
+
+    if (Date.now() - lastSubmittedAt < COOLDOWN_MS) {
+      setStatus('error')
+      setFeedback('Please wait a few seconds before sending another message.')
+      return
+    }
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus('error')
+      setFeedback('Contact service is not configured yet. Please email me directly at harisshahnawaz97@gmail.com.')
+      return
+    }
+
+    setStatus('loading')
+    setFeedback('')
+
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          user_name: trimmedName,
+          user_email: trimmedEmail,
+          from_name: trimmedName,
+          from_email: trimmedEmail,
+          reply_to: trimmedEmail,
+          subject: trimmedSubject,
+          message: trimmedMessage
+        },
+        { publicKey }
+      )
+
+      setStatus('success')
+      setFeedback('Thanks for reaching out! Your message has been sent.')
+      setFormData(initialFormState)
+      setLastSubmittedAt(Date.now())
+    } catch {
+      setStatus('error')
+      setFeedback('Failed to send message. Please try again or email harisshahnawaz97@gmail.com directly.')
+    }
+  }
+
   return (
     <div id='contact' className='py-20 bg-theme-bg-sec border-y border-theme-border/20'>
       <div className='max-w-7xl mx-auto px-6'>
@@ -68,31 +160,120 @@ const Contact = () => {
             transition={{ duration: 0.5, delay: 0.1 }}
             className='flex flex-col'
           >
-            <form className='flex flex-col gap-5 h-full' onSubmit={(e) => e.preventDefault()}>
-              <div className='grid grid-cols-1 sm:grid-cols-2 gap-5'>
+            <form className='flex flex-col gap-5 h-full' onSubmit={handleSubmit}>
+              {/* Honeypot field for basic spam protection */}
+              <div className='sr-only' aria-hidden='true'>
+                <label htmlFor='contact-website'>Website</label>
                 <input
-                  className='px-4 py-3 w-full border border-theme-border rounded-lg outline-hidden bg-theme-card text-theme-text placeholder:text-theme-text-muted focus:border-theme-border-focus focus:ring-1 focus:ring-theme-border-focus transition-all duration-200'
-                  placeholder='Your Name'
-                  type="text"
-                />
-                <input
-                  className='px-4 py-3 w-full border border-theme-border rounded-lg outline-hidden bg-theme-card text-theme-text placeholder:text-theme-text-muted focus:border-theme-border-focus focus:ring-1 focus:ring-theme-border-focus transition-all duration-200'
-                  placeholder='Your Email'
-                  type="email"
+                  id='contact-website'
+                  name='website'
+                  type='text'
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete='off'
                 />
               </div>
-              <input
-                className='px-4 py-3 w-full border border-theme-border rounded-lg outline-hidden bg-theme-card text-theme-text placeholder:text-theme-text-muted focus:border-theme-border-focus focus:ring-1 focus:ring-theme-border-focus transition-all duration-200'
-                placeholder='Subject'
-                type="text"
-              />
-              <textarea
-                className='px-4 py-3 w-full h-48 border border-theme-border rounded-lg outline-hidden bg-theme-card text-theme-text placeholder:text-theme-text-muted focus:border-theme-border-focus focus:ring-1 focus:ring-theme-border-focus transition-all duration-200 resize-none'
-                placeholder='Your Message'
-              />
+
+              <div className='grid grid-cols-1 sm:grid-cols-2 gap-5'>
+                <div>
+                  <label htmlFor='contact-name' className='block text-xs font-semibold text-theme-text-sec mb-1.5'>
+                    Your Name
+                  </label>
+                  <input
+                    id='contact-name'
+                    name='user_name'
+                    value={formData.user_name}
+                    onChange={handleChange}
+                    required
+                    minLength={2}
+                    maxLength={100}
+                    autoComplete='name'
+                    className='px-4 py-3 w-full border border-theme-border rounded-lg outline-hidden bg-theme-card text-theme-text placeholder:text-theme-text-muted focus:border-theme-border-focus focus:ring-1 focus:ring-theme-border-focus transition-all duration-200'
+                    placeholder='Your Name'
+                    type='text'
+                  />
+                </div>
+                <div>
+                  <label htmlFor='contact-email' className='block text-xs font-semibold text-theme-text-sec mb-1.5'>
+                    Your Email
+                  </label>
+                  <input
+                    id='contact-email'
+                    name='user_email'
+                    value={formData.user_email}
+                    onChange={handleChange}
+                    required
+                    maxLength={150}
+                    autoComplete='email'
+                    className='px-4 py-3 w-full border border-theme-border rounded-lg outline-hidden bg-theme-card text-theme-text placeholder:text-theme-text-muted focus:border-theme-border-focus focus:ring-1 focus:ring-theme-border-focus transition-all duration-200'
+                    placeholder='Your Email'
+                    type='email'
+                  />
+                </div>
+              </div>
+
               <div>
-                <button className='flex items-center gap-2 px-8 py-4 bg-theme-btn text-theme-btn-text cursor-pointer hover:bg-theme-btn-hover hover:scale-[1.03] transition-all duration-200 rounded-full font-semibold shadow-xs min-h-[44px]'>
-                  Send Message
+                <label htmlFor='contact-subject' className='block text-xs font-semibold text-theme-text-sec mb-1.5'>
+                  Subject
+                </label>
+                <input
+                  id='contact-subject'
+                  name='subject'
+                  value={formData.subject}
+                  onChange={handleChange}
+                  required
+                  minLength={2}
+                  maxLength={150}
+                  className='px-4 py-3 w-full border border-theme-border rounded-lg outline-hidden bg-theme-card text-theme-text placeholder:text-theme-text-muted focus:border-theme-border-focus focus:ring-1 focus:ring-theme-border-focus transition-all duration-200'
+                  placeholder='Subject'
+                  type='text'
+                />
+              </div>
+
+              <div>
+                <label htmlFor='contact-message' className='block text-xs font-semibold text-theme-text-sec mb-1.5'>
+                  Message
+                </label>
+                <textarea
+                  id='contact-message'
+                  name='message'
+                  value={formData.message}
+                  onChange={handleChange}
+                  required
+                  minLength={10}
+                  maxLength={2000}
+                  className='px-4 py-3 w-full h-48 border border-theme-border rounded-lg outline-hidden bg-theme-card text-theme-text placeholder:text-theme-text-muted focus:border-theme-border-focus focus:ring-1 focus:ring-theme-border-focus transition-all duration-200 resize-none'
+                  placeholder='Your Message'
+                />
+              </div>
+
+              {status === 'success' && (
+                <div
+                  role='status'
+                  className='px-4 py-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-sm font-medium'
+                >
+                  {feedback}
+                </div>
+              )}
+
+              {status === 'error' && (
+                <div
+                  role='alert'
+                  className='px-4 py-3 rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400 text-sm font-medium'
+                >
+                  {feedback}
+                </div>
+              )}
+
+              <div>
+                <button
+                  type='submit'
+                  disabled={status === 'loading'}
+                  aria-busy={status === 'loading'}
+                  className='flex items-center gap-2 px-8 py-4 bg-theme-btn text-theme-btn-text cursor-pointer hover:bg-theme-btn-hover hover:scale-[1.03] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100 transition-all duration-200 rounded-full font-semibold shadow-xs min-h-[44px]'
+                >
+                  {status === 'loading' ? 'Sending...' : 'Send Message'}
                   <FaArrowRight className='text-sm' />
                 </button>
               </div>
