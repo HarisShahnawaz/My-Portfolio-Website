@@ -1,5 +1,4 @@
 import React from 'react'
-import { assets } from '../assets/asstes'
 import { FaGithub, FaLinkedin, FaInstagram, FaDownload, FaArrowRight } from 'react-icons/fa6'
 import { motion } from 'framer-motion'
 
@@ -119,17 +118,22 @@ const About = () => {
               className='flex flex-wrap items-center gap-6 pt-6'
             >
               <div className='flex items-center gap-3 w-full sm:w-auto'>
-                <a href='/resume.pdf' target='_blank' rel='noreferrer' className='flex-1 sm:flex-initial'>
-                  <button className='px-6 py-3.5 border border-theme-border text-theme-text rounded-full cursor-pointer hover:bg-theme-bg-sec hover:scale-[1.03] transition-all duration-200 font-semibold shadow-xs flex items-center justify-center gap-2 min-h-[44px] w-full'>
-                    View Resume
-                    <FaArrowRight className='text-sm' />
-                  </button>
+                <a
+                  href='/resume.pdf'
+                  target='_blank'
+                  rel='noreferrer'
+                  className='flex-1 sm:flex-initial px-6 py-3.5 border border-theme-border text-theme-text rounded-full cursor-pointer hover:bg-theme-bg-sec hover:scale-[1.03] transition-all duration-200 font-semibold shadow-xs flex items-center justify-center gap-2 min-h-[44px]'
+                >
+                  View Resume
+                  <FaArrowRight className='text-sm' />
                 </a>
-                <a href='/resume.pdf' download='HarisShahnawaz-Resume.pdf' className='flex-1 sm:flex-initial'>
-                  <button className='px-6 py-3.5 bg-theme-btn text-theme-btn-text rounded-full cursor-pointer hover:bg-theme-btn-hover hover:scale-[1.03] transition-all duration-200 font-semibold shadow-xs flex items-center justify-center gap-2 min-h-[44px] w-full'>
-                    Download Resume
-                    <FaDownload className='text-sm' />
-                  </button>
+                <a
+                  href='/resume.pdf'
+                  download='HarisShahnawaz-Resume.pdf'
+                  className='flex-1 sm:flex-initial px-6 py-3.5 bg-theme-btn text-theme-btn-text rounded-full cursor-pointer hover:bg-theme-btn-hover hover:scale-[1.03] transition-all duration-200 font-semibold shadow-xs flex items-center justify-center gap-2 min-h-[44px]'
+                >
+                  Download Resume
+                  <FaDownload className='text-sm' />
                 </a>
               </div>
 

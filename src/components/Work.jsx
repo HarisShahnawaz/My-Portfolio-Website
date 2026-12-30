@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { FaArrowRight } from 'react-icons/fa6'
-import { projectData } from '../assets/asstes'
+import { projectData } from '../assets/assets'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const containerVariants = {

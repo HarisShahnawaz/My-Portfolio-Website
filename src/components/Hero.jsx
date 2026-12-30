@@ -1,6 +1,6 @@
 import React from 'react'
 import { FaArrowRight, FaGithub, FaLinkedin } from 'react-icons/fa6'
-import { assets } from '../assets/asstes'
+import { assets } from '../assets/assets'
 import { motion } from 'framer-motion'
 
 const Hero = () => {
@@ -45,17 +45,19 @@ const Hero = () => {
 
             {/* Buttons */}
             <div className='flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8'>
-              <a href='#work'>
-                <button className='flex gap-2 items-center px-10 py-4 bg-theme-btn rounded-full text-theme-btn-text hover:bg-theme-btn-hover hover:scale-[1.03] hover:shadow-md transition-all duration-200 cursor-pointer font-semibold'>
-                  View My Work
-                  <FaArrowRight />
-                </button>
+              <a
+                href='#work'
+                className='inline-flex gap-2 items-center justify-center px-10 py-4 bg-theme-btn rounded-full text-theme-btn-text hover:bg-theme-btn-hover hover:scale-[1.03] hover:shadow-md transition-all duration-200 cursor-pointer font-semibold min-h-[44px]'
+              >
+                View My Work
+                <FaArrowRight />
               </a>
-              <a href='#contact'>
-                <button className='flex items-center gap-2 border border-theme-border rounded-full px-10 py-4 text-theme-text hover:border-theme-accent hover:bg-theme-bg-sec hover:scale-[1.03] hover:shadow-xs transition-all duration-200 cursor-pointer font-semibold'>
-                  Contact Me
-                  <FaArrowRight />
-                </button>
+              <a
+                href='#contact'
+                className='inline-flex items-center justify-center gap-2 border border-theme-border rounded-full px-10 py-4 text-theme-text hover:border-theme-accent hover:bg-theme-bg-sec hover:scale-[1.03] hover:shadow-xs transition-all duration-200 cursor-pointer font-semibold min-h-[44px]'
+              >
+                Contact Me
+                <FaArrowRight />
               </a>
             </div>
 

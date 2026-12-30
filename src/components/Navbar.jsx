@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
-import { navMenu } from '../assets/asstes'
+import { navMenu } from '../assets/assets'
 import { FaArrowRight, FaSun, FaMoon, FaBars, FaXmark } from 'react-icons/fa6'
-import { useTheme } from '../context/ThemeContext'
+import { useTheme } from '../context/useTheme'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const Navbar = () => {
@@ -63,11 +63,14 @@ const Navbar = () => {
                 )}
               </button>
 
-              <a href='/resume.pdf' target='_blank' rel='noreferrer' className='hidden sm:block'>
-                <button className='px-6 md:px-8 py-3 border border-theme-border rounded-full flex items-center gap-2 cursor-pointer text-theme-text-sec hover:text-theme-text hover:bg-theme-bg-sec hover:scale-[1.03] transition-all duration-200 shadow-xs font-semibold min-h-[44px]'>
-                  Resume
-                  <FaArrowRight className='text-sm'/>
-                </button>
+              <a
+                href='/resume.pdf'
+                target='_blank'
+                rel='noreferrer'
+                className='hidden sm:inline-flex px-6 md:px-8 py-3 border border-theme-border rounded-full items-center gap-2 cursor-pointer text-theme-text-sec hover:text-theme-text hover:bg-theme-bg-sec hover:scale-[1.03] transition-all duration-200 shadow-xs font-semibold min-h-[44px]'
+              >
+                Resume
+                <FaArrowRight className='text-sm'/>
               </a>
 
               {/* Hamburger Toggle */}
@@ -105,11 +108,14 @@ const Navbar = () => {
                   </a>
                 ))}
                 
-                <a href='/resume.pdf' target='_blank' rel='noreferrer' className='sm:hidden pt-2'>
-                  <button className='w-full py-3.5 border border-theme-border rounded-full flex items-center justify-center gap-2 cursor-pointer text-theme-text-sec hover:text-theme-text hover:bg-theme-bg-sec font-semibold min-h-[44px] shadow-xs'>
-                    Resume
-                    <FaArrowRight className='text-sm'/>
-                  </button>
+                <a
+                  href='/resume.pdf'
+                  target='_blank'
+                  rel='noreferrer'
+                  className='sm:hidden mt-2 w-full py-3.5 border border-theme-border rounded-full flex items-center justify-center gap-2 cursor-pointer text-theme-text-sec hover:text-theme-text hover:bg-theme-bg-sec font-semibold min-h-[44px] shadow-xs'
+                >
+                  Resume
+                  <FaArrowRight className='text-sm'/>
                 </a>
               </div>
             </motion.div>

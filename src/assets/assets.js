@@ -1,62 +1,19 @@
-import { FaCode, FaDesktop, FaMicrochip, FaMobile, FaReact, FaSchool } from 'react-icons/fa6'
-import { FaProjectDiagram } from 'react-icons/fa'
-import profileImg from '../assets/profile.webp'
-import fitclubImg from '../assets/fitclub.webp'
-import harixaiImg from '../assets/harixai.webp'
-import travelImg from '../assets/travel.webp'
-import screnshotImg from '../assets/screenshot.webp'
-import hmastoreImg from '../assets/hmastore.webp'
-import universityImg from '../assets/university.webp'
-import teyzixImg from '../assets/home.webp'
-import communityImg from '../assets/community.webp'
-import studentImg from '../assets/student.webp'
-import vendorImg from '../assets/vendor.webp'
-
-
+import profileImg from './profile.webp'
+import fitclubImg from './fitclub.webp'
+import harixaiImg from './harixai.webp'
+import travelImg from './travel.webp'
+import screnshotImg from './screenshot.webp'
+import hmastoreImg from './hmastore.webp'
+import teyzixImg from './home.webp'
+import communityImg from './community.webp'
+import studentImg from './student.webp'
+import vendorImg from './vendor.webp'
 
 export const assets = {
   profileImg,
-  fitclubImg,
-  harixaiImg,
-  travelImg,
-  screnshotImg,
-  hmastoreImg,
-  universityImg,
-  teyzixImg
 }
 
-
 export const navMenu = ['Home', 'Work', 'Skills', 'About', 'Contact']
-
-
-
-export const skillsData = [
-  {
-    icon: FaReact,
-    title: 'Frontend',
-    technologies: ['React', 'HTML', 'CSS', 'Tailwindcss', 'JavaScript', 'React Router DOM', 'React Icons']
-  },
-  {
-    icon: FaMicrochip,
-    title: 'Backend',
-    technologies: ['Node.js', 'Express', 'MongoDB', 'MongoDB Atlas', 'JWT', 'REST API', 'Socket.io', 'Multer']
-  },
-  {
-    icon: FaCode,
-    title: 'Tools',
-    technologies: ['Git', 'GitHub', 'Vite', 'VS Code', 'Postman']
-  },
-  {
-    icon: FaDesktop,
-    title: 'Deployment & Cloud',
-    technologies: ['Vercel', 'Cloudflare', 'Render', 'Netlify']
-  },
-  {
-    icon: FaMobile,
-    title: 'Frameworks & Scale',
-    technologies: ['Next.js', 'TypeScript', 'Agentic AI']
-  },
-]
 
 export const projectData = [
   {
@@ -84,7 +41,7 @@ export const projectData = [
     title: 'Fit-Club',
     description: 'A responsive fitness & gym website with smooth animations and modern energetic UI.',
     image: fitclubImg,
-    tech: ['React', 'Tailwindcss', 'Javascript', 'cloudfare'],
+    tech: ['React', 'Tailwindcss', 'Javascript', 'Cloudflare'],
     link: 'https://fitclubwebsitebyhariscoding.pages.dev/'
   },
   {
@@ -103,9 +60,9 @@ export const projectData = [
   },
   {
     title: 'TripZee',
-    description: 'A responsive travel destination app with modern UI built with React..',
+    description: 'A responsive travel destination app with modern UI built with React.',
     image: travelImg,
-    tech: ['React', 'Tailwindcss', 'Javascript', 'versel'],
+    tech: ['React', 'Tailwindcss', 'Javascript', 'Vercel'],
     link: 'https://travel-website-byharry.harisshahnawaz97.workers.dev/'
   },
   {
@@ -115,32 +72,11 @@ export const projectData = [
     tech: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB'],
     link: 'https://vendor-management-system-six-pink.vercel.app/'
   },
-
-
-
   {
     title: 'Student Management',
     description: 'A responsive student system for registration, attendance tracking, marks/results calculation, and visual dashboard analytics.',
     image: studentImg,
     tech: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'Chart.js'],
     link: 'https://student-management-system-dusky-pi.vercel.app/'
-  },
-
-]
-export const profileData = [
-  {
-    icon: FaCode,
-    title: 'Tech Stack',
-    technologies: ['React', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS']
-  },
-  {
-    icon: FaSchool,
-    title: 'Education',
-    technologies: ['BS Information Technology', 'University of Okara', '2022 – 2026']
-  },
-  {
-    icon: FaProjectDiagram,
-    title: 'Projects',
-    technologies: ['10+ Projects Built', 'Frontend & Full-Stack', 'Deployed & Live']
   },
 ]

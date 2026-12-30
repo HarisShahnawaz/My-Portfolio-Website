@@ -12,9 +12,9 @@ const Home = () => {
     <div>
       <Navbar />
       <Hero />
-      <About />
       <Work />
       <Skills />
+      <About />
       <Contact />
       <Footer />
     </div>
