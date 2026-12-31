@@ -1,7 +1,7 @@
 
 import sharp from 'sharp';
-import { readdir, stat } from 'fs/promises';
-import { join, basename, extname } from 'path';
+import { stat } from 'fs/promises';
+import { join } from 'path';
 
 const ASSETS_DIR = new URL('../src/assets', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1');
 

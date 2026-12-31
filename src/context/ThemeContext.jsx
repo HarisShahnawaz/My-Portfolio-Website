@@ -9,6 +9,7 @@ export const ThemeProvider = ({ children }) => {
     const userPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     return userPrefersDark ? 'dark' : 'light';
   });
+  const [burstCount, setBurstCount] = useState(0);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -24,10 +25,11 @@ export const ThemeProvider = ({ children }) => {
 
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+    setBurstCount((c) => c + 1);
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme, burstCount }}>
       {children}
     </ThemeContext.Provider>
   );

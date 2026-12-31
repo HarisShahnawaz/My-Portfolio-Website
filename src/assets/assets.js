@@ -1,7 +1,6 @@
 import profileImg from './profile.webp'
 import fitclubImg from './fitclub.webp'
 import harixaiImg from './harixai.webp'
-import travelImg from './travel.webp'
 import screnshotImg from './screenshot.webp'
 import hmastoreImg from './hmastore.webp'
 import teyzixImg from './home.webp'
@@ -99,17 +98,6 @@ export const projectData = [
     image: screnshotImg,
     tech: ['React', 'Tailwindcss', 'Javascript'],
     link: 'https://harisshahnawaz.github.io/e-commerce-website-frontend/',
-    github: '',
-    demoLogin: '',
-    problem: '',
-    solution: ''
-  },
-  {
-    title: 'TripZee',
-    description: 'A responsive travel destination app with modern UI built with React.',
-    image: travelImg,
-    tech: ['React', 'Tailwindcss', 'Javascript', 'Vercel'],
-    link: 'https://travel-website-byharry.harisshahnawaz97.workers.dev/',
     github: '',
     demoLogin: '',
     problem: '',

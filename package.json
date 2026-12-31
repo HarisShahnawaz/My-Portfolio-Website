@@ -8,12 +8,16 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "compress:images": "node scripts/compress-images.mjs"
+    "compress:images": "node scripts/compress-images.mjs",
+    "hash-password": "node scripts/hash-password.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^5.0.3",
     "@tailwindcss/vite": "^4.2.1",
+    "bcryptjs": "^3.0.3",
     "framer-motion": "^12.36.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.14.2",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-icons": "^5.6.0",

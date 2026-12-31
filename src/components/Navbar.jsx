@@ -3,6 +3,7 @@ import { navMenu } from '../assets/assets'
 import { FaArrowRight, FaSun, FaMoon, FaBars, FaXmark } from 'react-icons/fa6'
 import { useTheme } from '../context/useTheme'
 import { motion, AnimatePresence } from 'framer-motion'
+import { trackClick } from '../lib/tracker'
 
 const Navbar = () => {
   const { theme, toggleTheme } = useTheme()
@@ -67,6 +68,7 @@ const Navbar = () => {
                 href='/resume.pdf'
                 target='_blank'
                 rel='noreferrer'
+                onClick={() => trackClick('resume')}
                 className='hidden sm:inline-flex px-6 md:px-8 py-3 border border-theme-border rounded-full items-center gap-2 cursor-pointer text-theme-text-sec hover:text-theme-text hover:bg-theme-bg-sec hover:scale-[1.03] transition-all duration-200 shadow-xs font-semibold min-h-[44px]'
               >
                 Resume
@@ -112,6 +114,10 @@ const Navbar = () => {
                   href='/resume.pdf'
                   target='_blank'
                   rel='noreferrer'
+                  onClick={() => {
+                    trackClick('resume')
+                    setIsMenuOpen(false)
+                  }}
                   className='sm:hidden mt-2 w-full py-3.5 border border-theme-border rounded-full flex items-center justify-center gap-2 cursor-pointer text-theme-text-sec hover:text-theme-text hover:bg-theme-bg-sec font-semibold min-h-[44px] shadow-xs'
                 >
                   Resume

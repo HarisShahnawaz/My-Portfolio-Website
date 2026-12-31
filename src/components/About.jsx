@@ -1,6 +1,7 @@
 import React from 'react'
 import { FaGithub, FaLinkedin, FaInstagram, FaDownload, FaArrowRight } from 'react-icons/fa6'
 import { motion } from 'framer-motion'
+import { trackClick } from '../lib/tracker'
 
 const About = () => {
   return (
@@ -12,7 +13,7 @@ const About = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.35, ease: 'easeOut' }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className='mb-14'
         >
           <h2 className='text-4xl md:text-5xl font-bold mb-4'>
@@ -31,7 +32,7 @@ const About = () => {
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.35, delay: 0.1 }}
+              transition={{ duration: 0.75, delay: 0.12 }}
               className='text-2xl sm:text-3xl font-bold text-theme-text leading-tight font-orbitron'
             >
               Hi, I'm <span className='text-theme-accent font-orbitron'>Haris Shahnawaz</span> — a MERN Stack Developer who loves building high-performance, user-first web applications.
@@ -41,7 +42,7 @@ const About = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.4, delay: 0.15 }}
+              transition={{ duration: 0.85, delay: 0.18 }}
               className='space-y-4 text-theme-text-sec text-base sm:text-lg leading-relaxed'
             >
               <p>
@@ -61,7 +62,7 @@ const About = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.4, delay: 0.18 }}
+              transition={{ duration: 0.85, delay: 0.22 }}
               className='space-y-4 pt-4'
             >
               <h4 className='text-xl font-bold text-theme-text font-orbitron uppercase border-b border-theme-border pb-2 tracking-wider'>
@@ -91,7 +92,7 @@ const About = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.4, delay: 0.2 }}
+              transition={{ duration: 0.85, delay: 0.25 }}
               className='space-y-4 pt-4'
             >
               <h4 className='text-xl font-bold text-theme-text font-orbitron uppercase border-b border-theme-border pb-2 tracking-wider'>
@@ -133,7 +134,7 @@ const About = () => {
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.35, delay: 0.25 }}
+              transition={{ duration: 0.75, delay: 0.3 }}
               className='flex flex-wrap items-center gap-6 pt-6'
             >
               <div className='flex items-center gap-3 w-full sm:w-auto'>
@@ -141,6 +142,7 @@ const About = () => {
                   href='/resume.pdf'
                   target='_blank'
                   rel='noreferrer'
+                  onClick={() => trackClick('resume')}
                   className='flex-1 sm:flex-initial px-6 py-3.5 border border-theme-border text-theme-text rounded-full cursor-pointer hover:bg-theme-bg-sec hover:scale-[1.03] transition-all duration-200 font-semibold shadow-xs flex items-center justify-center gap-2 min-h-[44px]'
                 >
                   View Resume
@@ -149,6 +151,7 @@ const About = () => {
                 <a
                   href='/resume.pdf'
                   download='HarisShahnawaz-Resume.pdf'
+                  onClick={() => trackClick('resume_download')}
                   className='flex-1 sm:flex-initial px-6 py-3.5 bg-theme-btn text-theme-btn-text rounded-full cursor-pointer hover:bg-theme-btn-hover hover:scale-[1.03] transition-all duration-200 font-semibold shadow-xs flex items-center justify-center gap-2 min-h-[44px]'
                 >
                   Download Resume
@@ -163,6 +166,7 @@ const About = () => {
                   href='https://github.com/HarisShahnawaz'
                   target='_blank'
                   rel='noreferrer'
+                  onClick={() => trackClick('github')}
                   className='p-3 border border-theme-border rounded-full hover:border-theme-border-focus hover:bg-theme-bg-sec text-theme-text-sec hover:text-theme-accent transition-all duration-200 flex items-center justify-center shadow-xs w-11 h-11'
                   aria-label="GitHub Profile"
                 >
@@ -172,6 +176,7 @@ const About = () => {
                   href='https://www.linkedin.com/in/harisshahnawaz/'
                   target='_blank'
                   rel='noreferrer'
+                  onClick={() => trackClick('linkedin')}
                   className='p-3 border border-theme-border rounded-full hover:border-theme-border-focus hover:bg-theme-bg-sec text-theme-text-sec hover:text-theme-accent transition-all duration-200 flex items-center justify-center shadow-xs w-11 h-11'
                   aria-label="LinkedIn Profile"
                 >
@@ -181,6 +186,7 @@ const About = () => {
                   href='https://www.instagram.com/shahnawaz.haris/'
                   target='_blank'
                   rel='noreferrer'
+                  onClick={() => trackClick('instagram')}
                   className='p-3 border border-theme-border rounded-full hover:border-theme-border-focus hover:bg-theme-bg-sec text-theme-text-sec hover:text-theme-accent transition-all duration-200 flex items-center justify-center shadow-xs w-11 h-11'
                   aria-label="Instagram Profile"
                 >
@@ -199,7 +205,7 @@ const About = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.8 }}
               className='p-6 bg-zinc-950 border border-zinc-800 rounded-xl shadow-lg font-mono text-xs text-left leading-relaxed relative overflow-hidden group shadow-md'
             >
               <div className='flex items-center justify-between pb-4 border-b border-zinc-900 mb-4'>
@@ -232,7 +238,7 @@ const About = () => {
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.4, delay: 0.1 }}
+              transition={{ duration: 0.8, delay: 0.15 }}
               className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4'
             >
               <div className='p-5 bg-theme-card border border-theme-border rounded-xl shadow-xs hover:border-theme-border-focus hover:shadow-xs transition-all duration-200'>

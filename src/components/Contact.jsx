@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { FaArrowRight, FaGithub, FaLinkedin, FaEnvelope, FaLocationDot, FaRegClock } from 'react-icons/fa6'
 import { motion } from 'framer-motion'
 import emailjs from '@emailjs/browser'
+import { trackClick, trackContactSubmit } from '../lib/tracker'
 
 const contactInfo = [
   {
@@ -125,6 +126,7 @@ const Contact = () => {
       setFeedback('Thanks for reaching out! Your message has been sent.')
       setFormData(initialFormState)
       setLastSubmittedAt(Date.now())
+      trackContactSubmit()
     } catch {
       setStatus('error')
       setFeedback('Failed to send message. Please try again or email harisshahnawaz97@gmail.com directly.')
@@ -140,7 +142,7 @@ const Contact = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0.75 }}
           className='mb-14'
         >
           <h2 className='text-4xl lg:text-5xl font-bold mb-4 font-orbitron text-theme-text'>
@@ -157,7 +159,7 @@ const Contact = () => {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            transition={{ duration: 0.85, delay: 0.15 }}
             className='flex flex-col'
           >
             <form className='flex flex-col gap-5 h-full' onSubmit={handleSubmit}>
@@ -285,7 +287,7 @@ const Contact = () => {
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            transition={{ duration: 0.85, delay: 0.25 }}
             className='space-y-6'
           >
             {/* Availability badge */}
@@ -304,7 +306,7 @@ const Contact = () => {
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.3, delay: 0.1 * i }}
+                    transition={{ duration: 0.65, delay: 0.12 * i }}
                     className='flex items-start gap-4 p-5 bg-theme-card border border-theme-border rounded-xl hover:border-theme-border-focus transition-all duration-200 group'
                   >
                     <div className='w-10 h-10 rounded-lg bg-theme-accent/10 border border-theme-accent/20 flex items-center justify-center flex-shrink-0 group-hover:bg-theme-accent/20 transition-colors duration-200'>
@@ -334,10 +336,11 @@ const Contact = () => {
                       href={s.href}
                       target='_blank'
                       rel='noreferrer'
+                      onClick={() => trackClick(s.label.toLowerCase())}
                       initial={{ opacity: 0, x: 10 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.3, delay: 0.15 * i }}
+                      transition={{ duration: 0.65, delay: 0.18 * i }}
                       className='flex items-center gap-4 p-4 bg-theme-card border border-theme-border rounded-xl hover:border-theme-border-focus hover:text-theme-accent transition-all duration-200 group'
                     >
                       <div className='w-9 h-9 rounded-lg bg-theme-accent/10 border border-theme-accent/20 flex items-center justify-center flex-shrink-0 group-hover:bg-theme-accent/20 transition-colors duration-200'>
