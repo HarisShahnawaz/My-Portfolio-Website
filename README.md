@@ -115,8 +115,8 @@ VITE_EMAILJS_PUBLIC_KEY=your_public_key
 MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/portfolio?retryWrites=true&w=majority
 IP_HASH_SECRET=long_random_hex_secret
 JWT_SECRET=long_random_hex_secret
-ADMIN_EMAIL=harisshahnawaz97@gmail.com
-ADMIN_PASSWORD_HASH=$2b$12$...
+ADMIN_EMAIL=email
+ADMIN_PASSWORD_HASH=hash-password
 ```
 
 5. Run locally
