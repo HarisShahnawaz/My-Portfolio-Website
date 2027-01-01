@@ -835,11 +835,10 @@ const Admin = () => {
                       </td>
                       <td className='py-2.5 pr-3'>
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
-                            attempt.success
+                          className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${attempt.success
                               ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
                               : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
-                          }`}
+                            }`}
                         >
                           {attempt.success ? 'Success' : 'Failed'}
                         </span>
@@ -976,3 +975,4 @@ const Admin = () => {
 }
 
 export default Admin
+//admin
